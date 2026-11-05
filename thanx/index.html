@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101820">
+  <title>Спасибо за вклад в общее дело</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f4f0e8;
+      --muted: #b9c0c2;
+      --gold: #e8bd78;
+      --line: rgba(232, 189, 120, .28);
+      --panel: rgba(16, 24, 32, .78);
+    }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 32px 18px;
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(ellipse at 50% 15%, rgba(224, 151, 88, .24), transparent 38%),
+        linear-gradient(155deg, #26333a 0%, #111c25 48%, #080e14 100%);
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .16;
+      background-image: radial-gradient(rgba(255,255,255,.45) .6px, transparent .6px);
+      background-size: 5px 5px;
+      mask-image: linear-gradient(to bottom, black, transparent 85%);
+    }
+    main {
+      position: relative;
+      width: min(760px, 100%);
+      padding: clamp(34px, 7vw, 76px);
+      text-align: center;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      box-shadow: 0 28px 90px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.06);
+      backdrop-filter: blur(16px);
+      animation: arrive 900ms cubic-bezier(.2,.8,.2,1) both;
+    }
+    .mark {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 30px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      color: var(--gold);
+      font-size: 25px;
+    }
+    .eyebrow {
+      margin: 0 0 18px;
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+    }
+    h1 {
+      max-width: 620px;
+      margin: 0 auto;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(38px, 7vw, 66px);
+      font-weight: 400;
+      line-height: 1.06;
+      letter-spacing: -.035em;
+    }
+    .rule {
+      width: 68px;
+      height: 1px;
+      margin: 32px auto;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .message {
+      max-width: 560px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: clamp(16px, 2.4vw, 19px);
+      line-height: 1.8;
+    }
+    .message strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .signature {
+      margin: 38px 0 0;
+      color: var(--gold);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 19px;
+      font-style: italic;
+    }
+    .footer {
+      margin: 44px 0 0;
+      color: rgba(185,192,194,.58);
+      font-size: 10px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    @keyframes arrive {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="mark" aria-hidden="true">✳</div>
+    <p class="eyebrow">Общее дело · Общий путь</p>
+    <h1>Спасибо, что<br>ты был частью этого.</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="message">
+      У каждого большого дела есть множество незаметных опор:
+      время, внимание, смелость, терпение и готовность сделать
+      чуть больше, чем от тебя ожидали.
+      <br><br>
+      <strong>Твой вклад имеет значение.</strong>
+      Благодаря участию таких людей, как ты, идея перестаёт быть
+      просто идеей и становится чем-то настоящим — тем, что мы
+      создаём вместе.
+      <br><br>
+      Спасибо за доверие, усилия и за то, что помогаешь этому
+      общему делу двигаться вперёд.
+    </p>
+    <p class="signature">С признательностью и уважением</p>
+    <p class="footer">Создано вместе · Продолжается вместе</p>
+  </main>
+</body>
+</html>
