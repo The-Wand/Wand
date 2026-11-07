@@ -28,9 +28,12 @@ extension Core {
     public
     typealias `Self` = Core
     
+    public
+    typealias Children = [UInt32: any Wanded]
+    
     @inline(__always)
     public
-    var children: [UInt32: any Wanded]? {
+    var children: Children? {
         `get`(for: (\Core.children)|) //#function
     }
 
@@ -134,4 +137,43 @@ func --<T: Wanded>(wand: Core, id: UInt32) -> T? {
 public
 func --<T: Wanded>(wand: Core, child: T) -> T {
     wand.set(child: nil, for: child.wand.id)!
+}
+
+
+extension Core {
+    
+    struct Control: Ask.Nil {
+        let id
+        let sender: Core
+    }
+    
+    enum State: Int {
+        case `default`
+        case exteneded
+    }
+    
+    func connect() {
+        
+        //Parent
+        self | { (command: Control) in
+            
+            command.sender + Control(id: 0xC247, sender: self)
+            
+            self | { (children: Children) in
+                
+            }
+        }
+        
+        //Child
+        self | { (command: Control) in
+            
+            let sender = command.sender
+            if sender.id > self.id {
+                self + State.exteneded
+                self ++ sender
+            }
+        }
+        
+    }
+    
 }

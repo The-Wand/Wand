@@ -62,7 +62,6 @@ struct Highload {
                 
                 //TODO: Add child<->parent relation without proxy
                 //Rewrite to child cores
-//                next++
                 next + Core.Weak(item: next++) & "Wand"
                 next = newWand
                 
