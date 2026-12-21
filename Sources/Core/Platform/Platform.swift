@@ -65,7 +65,7 @@ public
 typealias Label = NSTextField
 
 public
-typealias View = NSView
+typealias WView = NSView
 public
 typealias ViewController = NSViewController
 
