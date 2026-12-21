@@ -32,6 +32,19 @@ extension Ask<Any> {
             handler($0)
         }
     }
+    
+}
+    
+extension Ask<Any> {
+    
+    @inline(__always)
+    public
+    static
+    func undefinedKey(handler: @escaping (Any)->() ) -> Ask<Any> {
+        .Option(once: false, for: .undefined) {
+            handler($0)
+        }
+    }
 
 }
 
@@ -39,7 +52,7 @@ extension Ask<Any> {
 @inline(__always)
 @discardableResult
 public
-func |(wand: Core, ask: Ask<Any>) -> Core {
+func |?(wand: Core, ask: Ask<Any>) -> Core {
     wand.append(handler: ask)
 }
 
@@ -48,5 +61,9 @@ extension Core.Key {
     public
     static
     let any = "Any"
+    
+    public
+    static
+    let undefined = "Undefined"
     
 }

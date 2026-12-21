@@ -19,9 +19,9 @@
 import Wand
 import XCTest
 
-class Expect_Any_Tests: XCTestCase {
+class Ask_Any_Tests: XCTestCase {
 
-    func test_Any() throws {
+    func test_Any() {
 
         //Insert 'count' times
         let count: Int = .any(in: 1...42)
@@ -31,7 +31,7 @@ class Expect_Any_Tests: XCTestCase {
 
         var wand: Wand.Core!
         
-        wand = Point.every | String.every | .any { _ in
+        wand = Point.every | String.every |? .any { _ in
             e.fulfill()
         }
 
@@ -60,7 +60,7 @@ class Expect_Any_Tests: XCTestCase {
         var handlePerformance: Performance!
         Performance(of: "Ask<Any> add") { [weak wand] in
 
-            wand! | .any { _ in
+            wand! |? .any { _ in
 
                 handlePerformance.measure()
                 e.fulfill()

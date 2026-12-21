@@ -18,39 +18,52 @@
 
 /// Objects
 @discardableResult
-@inlinable
+@inline(__always)
 public
 func +<T>(wand: Core, raw: (T, String) ) -> T {
 
     let object = raw.0
     let key = wand.save(object, for: raw.1)
-
-    defer {
-        //Handle Ask.any
-        if let tail = wand.handlers[.any]?.last as? Ask<Any> {
-            
-            let head = tail.next
-            wand.handle(object, head: head, tail: tail)
-            tail.next = head
-        }
-    }
     
     //Answer the questions
-    guard let stored = wand.handlers[key] else {
-        return object
-    }
-
-    //From head
-    if let tail = (stored.last as? Ask<T>)?.head(object) {
-        //Save
-        wand.handlers[key] = (tail, stored.cleaner)
+    if let stored = wand.handlers[key] {
+         
+        //From head
+        if let tail = (stored.last as? Ask<T>)?.head(object) {
+            //Save
+            wand.handlers[key] = (tail, stored.cleaner)
+        } else {
+            //Clean
+            stored.cleaner?() //TODO:name: deinit?
+            wand.handlers[key] = nil
+        }
+        
     } else {
-        //Clean
-        stored.cleaner?() //TODO:name: deinit?
-        wand.handlers[key] = nil
+        wand.handle(object: object, for: .undefined)
     }
+    
+    //Handle Ask.any
+    //TODO: Make `.any` duty optional
+    wand.handle(object: object, for: .any)
 
     return object
+}
+
+extension Core {
+    
+    @inlinable
+    internal
+    func handle<T>(object: T, for key: Key) {
+        
+        guard let tail = wand.handlers[key]?.last as? Ask<Any> else {
+            return
+        }
+        
+        let head = tail.next
+        wand.handle(object, head: head, tail: tail)
+        tail.next = head
+    }
+    
 }
 
 @discardableResult
