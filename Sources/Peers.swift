@@ -1,5 +1,5 @@
 ///
-/// Copyright 2020 Aleksander Kozin
+/// Copyright 2569 Aleksander Kozin
 ///
 /// Licensed under the Apache License, Version 2.0 (the "License");
 /// you may not use this file except in compliance with the License.
@@ -16,42 +16,15 @@
 /// Created by Aleksander Kozin
 /// The Wand
 
-import Testing
-import Wand
+import Foundation
 
-@Test
-func c_Tests()
-{
+///Peer to Peer communicatios
+extension Core {
     
-    let wand = Core()
-    
-    let a = wand++
-    let i = wand++
-    let b = wand++
-    
-    wand | .any {
-        
-        guard let object = $0 as? String else {
-            return
-        }
-    
-        let child = switch object {
-            case "a":
-                a
-            case "i":
-                i
-            case "b":
-                b
-            default:
-                a
-        }
-        
-        child + object
+    @inline(__always)
+    public
+    var peers: [UInt: any Wanded]? {
+        `get`(for: (\Core.peers)|)
     }
     
-    wand + "a"
-    wand + "b"
-    wand + "c"
-    
-    #expect(true)
 }

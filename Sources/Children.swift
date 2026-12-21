@@ -142,8 +142,8 @@ func --<T: Wanded>(wand: Core, child: T) -> T {
 
 extension Core {
     
-    struct Control: Ask.Nil {
-        let id
+    struct Control: Expecting {
+        let id: UInt32
         let sender: Core
     }
     
@@ -152,17 +152,18 @@ extension Core {
         case exteneded
     }
     
+    @inline(__always)
     func connect() {
         
         //Parent
-        self | { (command: Control) in
-            
-            command.sender + Control(id: 0xC247, sender: self)
-            
-            self | { (children: Children) in
-                
-            }
-        }
+//        self | { (command: Control) in
+//            
+//            command.sender + Control(id: 0xC247, sender: self)
+//            
+//            self | { (children: Children) in
+//                
+//            }
+//        }
         
         //Child
         self | { (command: Control) in
@@ -170,7 +171,7 @@ extension Core {
             let sender = command.sender
             if sender.id > self.id {
                 self + State.exteneded
-                self ++ sender
+                sender ++ self
             }
         }
         
