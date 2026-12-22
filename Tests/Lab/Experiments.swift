@@ -13,10 +13,8 @@ import Wand
 @Test
 func experiment() {
     
-    //TODO: to Wand/
     @inline(__always)
-    postfix
-    func |() {
+    func add() {
         
         
         //        let `.b?` = aaa
