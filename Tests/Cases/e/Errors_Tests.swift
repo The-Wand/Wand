@@ -32,7 +32,7 @@ class Errors_Tests: XCTestCase {
             e1.fulfill()
         } |? { (error: Error) in
             XCTAssert(false)
-        } | .all { _ in
+        } |? .all { _ in
             e2.fulfill()
         }
 
@@ -55,7 +55,7 @@ class Errors_Tests: XCTestCase {
             XCTAssert(false)
         } |? { (error: Error) in
             e1.fulfill()
-        } | .all { _ in
+        } |? .all { _ in
             e2.fulfill()
         }
 
@@ -83,7 +83,7 @@ class Errors_Tests: XCTestCase {
             fatalError()
         } |? .every { (error: Error) in
             e.fulfill()
-        } | .all { _ in
+        } |? .all { _ in
             fatalError()
         }
 

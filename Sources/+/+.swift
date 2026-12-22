@@ -25,6 +25,7 @@ func +<T>(wand: Core, raw: (T, String) ) -> T {
     let object = raw.0
     let key = wand.save(object, for: raw.1)
     
+    //TODO: Refactor
     //Answer the questions
     if let stored = wand.handlers[key] {
          

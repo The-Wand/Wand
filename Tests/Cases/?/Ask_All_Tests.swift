@@ -16,37 +16,31 @@
 /// Created by Aleksander Kozin
 /// The Wand
 
-extension Ask<Core> {
+import Wand
+import XCTest
 
-    /// Ask for the completion
-    ///
-    /// wand | .all {
-    ///
-    /// }
-    ///
-    @inline(__always)
-    public
-    static
-    func all(handler: @escaping (Core)->() ) -> Ask<Core> {
-        .Option(for: .all) {
-            handler($0)
+class All_Tests: XCTestCase {
+
+    func test_All() throws {
+
+        let e = expectation()
+        e.assertForOverFulfill = false
+
+        weak
+        var wand: Core!
+        wand = Point.one | String.one |? .all { _ in
+            e.fulfill()
         }
+
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1) { [weak wand] in
+            wand + Point.any
+        }
+
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1) { [weak wand] in
+            wand + String.any
+        }
+
+        waitForExpectations()
     }
 
-}
-
-/// Add completion to wand
-@discardableResult
-@inline(__always)
-public
-func |(wand: Core, ask: Ask<Core>) -> Core {
-    wand.append(handler: ask)
-}
-
-extension Core.Key {
-    
-    public
-    static
-    let all = "All"
-    
 }

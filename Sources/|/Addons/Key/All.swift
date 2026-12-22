@@ -16,54 +16,37 @@
 /// Created by Aleksander Kozin
 /// The Wand
 
-extension Ask<Any> {
-    
-    /// Notify about <#Any#> object
+extension Ask<Core> {
+
+    /// Ask for the completion
     ///
-    /// wand | .any { any in
+    /// wand | .all { wand in
     ///
     /// }
     ///
-    @inline(__always) //TODO #56: Add .any { object, key in <# #> }
-    public
-    static
-    func any(handler: @escaping (Any)->() ) -> Ask<Any> {
-        .Option(once: false) {
-            handler($0)
-        }
-    }
-    
-}
-    
-extension Ask<Any> {
-    
     @inline(__always)
     public
     static
-    func undefinedKey(handler: @escaping (Any)->() ) -> Ask<Any> {
-        .Option(once: false, for: .undefined) {
+    func all(handler: @escaping (Core)->() ) -> Ask<Core> {
+        .Option(for: .all) {
             handler($0)
         }
     }
 
 }
 
-/// Add any object handler
-@inline(__always)
+/// Add completion handler to wand
 @discardableResult
+@inline(__always)
 public
-func |?(wand: Core, ask: Ask<Any>) -> Core {
-    wand.append(handler: ask)
+func |?(wand: Core, ask: Ask<Core>) -> Core {
+    wand.append(handler: ask.optional())
 }
 
 extension Core.Key {
     
     public
     static
-    let any = "Any"
-    
-    public
-    static
-    let undefined = ""
+    let all = "All"
     
 }
