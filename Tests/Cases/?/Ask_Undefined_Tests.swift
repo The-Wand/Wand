@@ -31,13 +31,13 @@ class Ask_Undefined_Tests: XCTestCase {
         e2.expectedFulfillmentCount = 2
 
         var wand: Wand.Core!
-        
         wand = Point.every | String.every |? .any { _ in
             e2.fulfill()
         } |? .undefinedKey { _ in
             e.fulfill()
         }
             
+        
         DispatchQueue.main.asyncAfter(deadline: .now() + 1) { [weak wand] in
             
             wand + CLLocation.any

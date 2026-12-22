@@ -15,28 +15,15 @@
 ///
 /// Created by Aleksander Kozin
 /// The Wand
-
+    
 extension Ask<Any> {
     
-    /// Notify about <#Any#> object
+    /// Notify about didn't handled objects
     ///
-    /// wand | .any { any in
+    /// wand | .undefinedKey { any in
     ///
     /// }
     ///
-    @inline(__always) //TODO #56: Add .any { object, key in <# #> }
-    public
-    static
-    func any(handler: @escaping (Any)->() ) -> Ask<Any> {
-        .Option(once: false) {
-            handler($0)
-        }
-    }
-    
-}
-    
-extension Ask<Any> {
-    
     @inline(__always)
     public
     static
@@ -48,22 +35,18 @@ extension Ask<Any> {
 
 }
 
-/// Add any object handler
-@inline(__always)
-@discardableResult
-public
-func |?(wand: Core, ask: Ask<Any>) -> Core {
-    wand.append(handler: ask)
+class FFFF {
+    
+    func one(_ handler: ()->()) {
+        
+    }
+    
 }
 
 extension Core.Key {
-    
+
     public
     static
-    let any = "Any"
-    
-    public
-    static
-    let undefined = "Undefined"
-    
+    let undefined = ""
+
 }
