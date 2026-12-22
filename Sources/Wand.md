@@ -1,5 +1,5 @@
 
-# ``Wand 4.0.1``
+# ``Wand 7.0.0``
 
 Swift implementation of declarative approach. 
 Use pipeline syntax to receive <#Any#> object. 
