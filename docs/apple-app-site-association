@@ -1,0 +1,18 @@
+{
+  "applinks": {
+      "details": [
+           {
+             "appIDs": [ "3XA88Z6FZN.org.the-wand.Wendy", "3XA88Z6FZN.org.the-wand.Wendy.Clip" ],
+             "components": [
+               {
+                  "/": "/wendy*",
+                  "comment": "Wendy"
+               },
+             ]
+           }
+       ]
+   },
+    "appclips": {
+        "apps": ["3XA88Z6FZN.org.the-wand.Wendy.Clip"]
+    }
+}
