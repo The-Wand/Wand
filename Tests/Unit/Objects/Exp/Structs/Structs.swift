@@ -44,4 +44,7 @@ class Habit: Expecting {
     
 }
 
-
+public
+class Motivation: Expecting {
+    
+}

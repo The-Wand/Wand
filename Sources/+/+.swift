@@ -25,6 +25,34 @@ func +<T>(wand: Core, raw: (T, String) ) -> T {
     let object = raw.0
     let key = wand.save(object, for: raw.1)
     
+    wand.handlers[key]
+
+    //TODO: Experiment with addons syntax
+//        .all
+//        .all.one
+//    
+//        .all.every
+//        .all.while
+//    
+//        .any
+//        .any.one
+//    
+//        .any.every
+//        .any.while
+//    
+//        .undefined
+//        .undefined.one
+//    
+//        .undefined.every
+//        .undefined.while
+//
+//    guard let stored = wand.handlers[key, default: {
+//        
+//    }]
+//    else {
+//        return object
+//    }
+    
     //TODO: Refactor
     //Answer the questions
     if let stored = wand.handlers[key] {

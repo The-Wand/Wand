@@ -16,31 +16,65 @@
 /// Created by Aleksander Kozin
 /// The Wand
 
+import CoreLocation
+
 import Wand
 import XCTest
 
 class All_Tests: XCTestCase {
 
     func test_All() throws {
-
+        
         let e = expectation()
-        e.assertForOverFulfill = false
-
+        e.expectedFulfillmentCount = 2
+        
         weak
         var wand: Core!
         wand = Point.one | String.one |? .all { _ in
             e.fulfill()
         }
-
+        
         DispatchQueue.main.asyncAfter(deadline: .now() + 1) { [weak wand] in
             wand + Point.any
         }
-
+        
         DispatchQueue.main.asyncAfter(deadline: .now() + 1) { [weak wand] in
             wand + String.any
         }
-
+        
         waitForExpectations()
     }
+    
+    //TODO: Move call to another location
+    //https://github.com/swiftlang/swift/blob/6228f6664b2322eb531f7f50b416650618600585/stdlib/public/SwiftShims/swift/shims/RefCount.h#L1109
+//    func test_All_reopen() throws {
+//        
+//        let e = expectation()
+//        
+//        //TODO: Should `Ask` be possible to switch `Expecting` like state?
+//        weak
+//        var wand: Core!
+//        wand = Point.one | String.one |? .all {
+//
+//            $0 | { (location: CLLocation) in
+//                e.fulfill()
+//            }
+//            
+//        }
+//        
+//        DispatchQueue.main.asyncAfter(deadline: .now() + 1) { [weak wand] in
+//            wand + Point.any
+//        }
+//        
+//        DispatchQueue.main.asyncAfter(deadline: .now() + 1) { [weak wand] in
+//            wand + String.any
+//        }
+//        
+//        DispatchQueue.main.asyncAfter(deadline: .now() + 5) { [weak wand] in
+//            wand + CLLocation.any
+//        }
+//        
+//        waitForExpectations()
+//    }
 
 }

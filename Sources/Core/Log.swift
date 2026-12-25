@@ -55,6 +55,13 @@ extension Core {
             print(message + "\n" + description + "\n")
         }
     }
+    
+    //TODO: Sender?
+//    @inlinable
+//    public
+//    func log(_ message: String, to level: Log = .verbose, sender: ) {
+//        
+//    }
 
 }
 

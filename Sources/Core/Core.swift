@@ -314,18 +314,35 @@ extension Core {
 
     @inlinable
     func close() {
-        //Handle Ask.all
-        if let tail = handlers[.all]?.last as? Ask<Core> {
-            handle(self, head: tail.next, tail: tail)
-        }
-
+        
+        let tail = handlers[.all]?.last as? Ask<Core>
+        
         //Remove questions
         handlers.forEach {
             $0.value.cleaner?()
         }
         handlers.removeAll()
-
+        
+        //Handle Ask.all
+        //TODO: Move call to another location
+        //https://github.com/swiftlang/swift/blob/6228f6664b2322eb531f7f50b416650618600585/stdlib/public/SwiftShims/swift/shims/RefCount.h#L1109
+        if let tail {
+            handle(self, head: tail.next, tail: tail)
+        }
+        
         scope.removeAll()
     }
 
+}
+
+//TODO: to Wand/Lost_math
+extension Dictionary {
+    
+    @inline(__always)
+    public
+    static
+    func - (raw: inout Self, key: Key) -> Value? {
+        raw.removeValue(forKey: key)
+    }
+    
 }

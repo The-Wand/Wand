@@ -46,7 +46,7 @@ struct ContentView: View {
 //            let a =  (nil & \Core.parent)
 ////            a
             
-            Core() + (nil & \Core.parent)
+//            Core() + (nil & \Core.parent)
         }
     }
 }
