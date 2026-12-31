@@ -25,34 +25,6 @@ func +<T>(wand: Core, raw: (T, String) ) -> T {
     let object = raw.0
     let key = wand.save(object, for: raw.1)
     
-    wand.handlers[key]
-
-    //TODO: Experiment with addons syntax
-//        .all
-//        .all.one
-//    
-//        .all.every
-//        .all.while
-//    
-//        .any
-//        .any.one
-//    
-//        .any.every
-//        .any.while
-//    
-//        .undefined
-//        .undefined.one
-//    
-//        .undefined.every
-//        .undefined.while
-//
-//    guard let stored = wand.handlers[key, default: {
-//        
-//    }]
-//    else {
-//        return object
-//    }
-    
     //TODO: Refactor
     //Answer the questions
     if let stored = wand.handlers[key] {
@@ -77,8 +49,45 @@ func +<T>(wand: Core, raw: (T, String) ) -> T {
 
     return object
 }
+//func +<T>(wand: Core, raw: (T, String) ) -> T {
+//    
+//    let object = raw.0
+//    let key = wand.save(object, for: raw.1)
+//    
+//    //Answer the questions
+//    if wand.handle(object: object, for: key) {
+//        wand.handle(object: object, for: .undefined)
+//    }
+//    //Handle Ask.any
+//    //TODO: Make `.any` duty optional
+//    wand.handle(object: object, for: .any)
+//    
+//    return object
+//}
 
 extension Core {
+    
+//    @discardableResult
+//    @inlinable
+//    internal
+//    func handle<T>(object: T, for key: String) -> Bool {
+//        
+//        guard let stored = wand.handlers[key] else {
+//            return true
+//        }
+//        
+//        //From head
+//        if let tail = (stored.last as? Ask<T>)?.head(object) {
+//            //Save
+//            wand.handlers[key] = (tail, stored.cleaner)
+//        } else {
+//            //Clean
+//            stored.cleaner?() //TODO:name: deinit?
+//            wand.handlers[key] = nil
+//        }
+//        
+//        return false
+//    }
     
     @inlinable
     internal

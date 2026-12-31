@@ -63,6 +63,13 @@ extension Core {
         `get`(for: (\Core.parent)|) ?? root //#function
     }
     
+    //TODO: Update to and fix
+//    @inline(__always)
+//    public
+//    func parent(for sender: Any?) -> Self? {
+//        `get`(for: (\Core.parent)|) ?? root //#function
+//    }
+    
     //TODO: add Shedinger's parent tests
     @inlinable
     public

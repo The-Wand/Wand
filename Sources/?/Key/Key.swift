@@ -15,38 +15,31 @@
 ///
 /// Created by Aleksander Kozin
 /// The Wand
+
+extension Core {
     
-extension Ask<Any> {
-    
-    /// Notify about didn't handled objects
-    ///
-    /// wand | .undefinedKey { any in
-    ///
-    /// }
-    ///
-    @inline(__always)
     public
-    static
-    func undefinedKey(handler: @escaping (Any)->() ) -> Ask<Any> {
-        .Option(once: false, for: .undefined) {
-            handler($0)
-        }
-    }
-
-}
-
-class FFFF {
-    
-    func one(_ handler: ()->()) {
-        
-    }
+    typealias Key = String
     
 }
 
-extension Core.Key {
 
-    public
-    static
-    let undefined = ""
+/// Add `Any` object handler
+@inline(__always)
+@discardableResult
+public
+func |?(wand: Core, ask: Ask<Any>) -> Core {
+    wand.append(handler: ask.optional())
+}
 
+/// Add `every` `Any` object handler
+@inline(__always)
+@discardableResult
+public
+func |?(wand: Core, sequenced: Core.Sequenced<Ask<Any>>) -> Core {
+    
+    let ask = sequenced.obj
+    ask.key = sequenced.1
+    
+    return wand.append(handler: ask.optional())
 }

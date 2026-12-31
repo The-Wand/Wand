@@ -22,21 +22,21 @@ import XCTest
 class Ask_Any_Tests: XCTestCase {
 
     func test_Any() {
-
+        
         //Insert 'count' times
         let count: Int = .any(in: 1...42)
-
+        
         let e = expectation()
         e.expectedFulfillmentCount = count
-
+        
         var wand: Wand.Core!
         
         wand = Point.every | String.every |? .any { _ in
             e.fulfill()
         }
-
+        
         (0..<count).forEach { _ in
-
+            
             DispatchQueue.main.asyncAfter(deadline: .now() + 1) { [weak wand] in
                 if .random() {
                     wand + Point.any
@@ -44,11 +44,40 @@ class Ask_Any_Tests: XCTestCase {
                     wand + String.any
                 }
             }
-
+            
         }
-
+        
         waitForExpectations()
     }
+    
+//    func test_Any_Every() {
+//        
+//        //Insert 'count' times
+//        let count: Int = .any(in: 1...42)
+//        
+//        let e = expectation()
+//        e.expectedFulfillmentCount = count
+//        
+//        var wand: Wand.Core!
+//        
+//        wand = Point.every | String.every |? .any { (some: Any) in
+//            e.fulfill()
+//        }...
+//        
+//        (0..<count).forEach { _ in
+//            
+//            DispatchQueue.main.asyncAfter(deadline: .now() + 1) { [weak wand] in
+//                if .random() {
+//                    wand + Point.any
+//                } else {
+//                    wand + String.any
+//                }
+//            }
+//            
+//        }
+//        
+//        waitForExpectations()
+//    }
 
     func test_Any_Performance() throws {
 

@@ -15,10 +15,30 @@
 ///
 /// Created by Aleksander Kozin
 /// The Wand
-
-extension Core {
     
+extension Ask<Any> {
+    
+    /// Notify about didn't handled objects
+    ///
+    /// wand | .undefinedKey { any in
+    ///
+    /// }
+    ///
+    @inline(__always)
     public
-    typealias Key = String
-    
+    static
+    func undefinedKey(handler: @escaping (Any)->() ) -> Ask<Any> {
+        .Option(once: false, for: .undefined) {
+            handler($0)
+        }
+    }
+
+}
+
+extension Core.Key {
+
+    public
+    static
+    let undefined = ""
+
 }

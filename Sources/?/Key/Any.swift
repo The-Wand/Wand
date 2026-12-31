@@ -35,14 +35,6 @@ extension Ask<Any> {
     
 }
 
-/// Add `Any` object handler
-@inline(__always)
-@discardableResult
-public
-func |?(wand: Core, ask: Ask<Any>) -> Core {
-    wand.append(handler: ask.optional())
-}
-
 extension Core.Key {
     
     public
