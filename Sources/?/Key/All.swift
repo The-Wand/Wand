@@ -49,4 +49,11 @@ extension Core.Key {
     static
     let all = "All"
     
+//    @inline(__always)
+//    public
+//    static
+//    var all: String {
+//        #function
+//    }
+    
 }

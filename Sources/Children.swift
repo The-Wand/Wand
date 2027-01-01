@@ -16,6 +16,7 @@
 /// Created by Aleksander Kozin
 /// The Wand
 
+//TODO: enable evolution support
 import OrMacro
 
 infix   operator ++ : AdditionPrecedence
@@ -48,7 +49,7 @@ extension Core {
     public
     func set<T: Wanded>(child: T?, for id: UInt32) -> T? {
         
-        child.wand.scope[(\Core.parent)|] = self
+        child.wand.scope[.parent] = self
         
         var children = children ?? .init()
         children[id] = child
@@ -57,18 +58,23 @@ extension Core {
         return child
     }
     
+    //TODO: Update to and fix
     @inline(__always)
     public
-    var parent: Self? {
-        `get`(for: (\Core.parent)|) ?? root //#function
+    func parent(for sender: Any? = nil) -> Self? {
+        sender == nil ? nil : (`get`(for: .parent) ?? root)
     }
+    //    @inline(__always)
+    //    public
+    //    var parent: Self? {
+    //        `get`(for: (\Core.parent)|) ?? root //#function
+    //    }
     
-    //TODO: Update to and fix
-//    @inline(__always)
-//    public
-//    func parent(for sender: Any?) -> Self? {
-//        `get`(for: (\Core.parent)|) ?? root //#function
-//    }
+    @inline(__always)
+    public
+    func parent(for sender: Any? = nil) -> String {
+        #function
+    }
     
     //TODO: add Shedinger's parent tests
     @inlinable
@@ -129,7 +135,7 @@ func --<T: Wanded>(wand: Core, id: UInt32) -> T? {
         return nil
     }
     
-    child.wand.scope[(\Core.parent)|] = nil
+    child.wand.scope[.parent] = nil
     
 //    child.wand + (nil & \Core.parent)
     
@@ -183,5 +189,17 @@ extension Core {
         }
         
     }
+    
+}
+
+extension Core.Key {
+    
+    @inline(__always)
+    public
+    static
+    var parent: String {
+        #function
+    }
+    
     
 }

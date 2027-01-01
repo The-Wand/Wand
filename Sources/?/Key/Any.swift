@@ -37,8 +37,16 @@ extension Ask<Any> {
 
 extension Core.Key {
     
+    @inline(__always)
     public
     static
     let any = "Any"
+    
+//    @inline(__always)
+//    public
+//    static
+//    var all: String {
+//        #function
+//    }
     
 }

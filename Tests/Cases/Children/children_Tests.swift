@@ -19,6 +19,7 @@
 import Testing
 import Wand
 
+//TODO: finish tests
 @Test
 func children_Tests()
 {
