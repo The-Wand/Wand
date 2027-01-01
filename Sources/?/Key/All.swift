@@ -45,15 +45,11 @@ func |?(wand: Core, ask: Ask<Core>) -> Core {
 
 extension Core.Key {
     
+    @inline(__always)
     public
     static
-    let all = "All"
-    
-//    @inline(__always)
-//    public
-//    static
-//    var all: String {
-//        #function
-//    }
+    var all: String {
+        #function.capitalized(with: nil)
+    }
     
 }

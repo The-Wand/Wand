@@ -70,12 +70,6 @@ extension Core {
     //        `get`(for: (\Core.parent)|) ?? root //#function
     //    }
     
-    @inline(__always)
-    public
-    func parent(for sender: Any? = nil) -> String {
-        #function
-    }
-    
     //TODO: add Shedinger's parent tests
     @inlinable
     public
@@ -200,6 +194,5 @@ extension Core.Key {
     var parent: String {
         #function
     }
-    
     
 }

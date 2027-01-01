@@ -40,13 +40,8 @@ extension Core.Key {
     @inline(__always)
     public
     static
-    let any = "Any"
-    
-//    @inline(__always)
-//    public
-//    static
-//    var all: String {
-//        #function
-//    }
+    var any: String {
+        #function.capitalized(with: nil)
+    }
     
 }
